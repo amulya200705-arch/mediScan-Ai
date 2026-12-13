@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediScan AI | Medicine Intelligence</title>
+
+    <link rel="stylesheet" href="mediscan.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <h2>MediScan <span>AI</span></h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#overview" class="active">⌂ Dashboard</a>
+            <a href="#scanner">▣ Medicine Scanner</a>
+            <a href="#medicine-info">▤ Medicine Information</a>
+           <a href="#side-effects-analyzer">✚ Side Effects</a>
+           <a href="#safety-checker">♧ Safety Checker</a>
+            <a href="#reports">▥ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>MEDISCAN AI</p>
+            <small>Smart Medicine Intelligence</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Your intelligent medicine information platform</p>
+            </div>
+
+            <div class="profile">
+                <span>AI</span>
+                <div>
+                    <strong>MediScan User</strong>
+                    <small>Personal Dashboard</small>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="welcome">
+            <div>
+                <p class="eyebrow">WELCOME TO MEDISCAN AI</p>
+
+                <h1>Smart Medicine Analysis</h1>
+
+                <p>
+                    Recognize medicines, explore verified information,
+                    understand safety details and organize your medicine records.
+                </p>
+
+                <a href="#scanner" class="primary-link">
+                    Start Scanning →
+                </a>
+            </div>
+
+            <div class="welcome-icon">✚</div>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>▣</span>
+                <h3>Medicine Scans</h3>
+                <h2 id="scanCount">0</h2>
+                <small>Total images selected in this session</small>
+            </div>
+
+            <div class="stat-card">
+                <span>▤</span>
+                <h3>Medicine Records</h3>
+                <h2 id="medicineCount">0</h2>
+                <small>Analyzed medicine records</small>
+            </div>
+
+            <div class="stat-card">
+                <span>♧</span>
+                <h3>Safety Reports</h3>
+                <h2 id="reportCount">0</h2>
+                <small>Generated safety reports</small>
+            </div>
+
+        </section>
+        
+
+        <!-- CLEAR DASHBOARD BUTTON -->
+        <div class="dashboard-actions">
+            <button id="resetDashboard" class="analyze-button">
+                Clear Dashboard Data
+            </button>
+        </div>
+
+        <!-- MEDICINE SCANNER -->
+        <section id="scanner" class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">AI IMAGE RECOGNITION</p>
+                    <h2>Medicine Scanner</h2>
+                    <p>Upload one or multiple medicine package images.</p>
+                </div>
+
+                <span class="section-icon">▣</span>
+            </div>
+
+            <div class="upload-area">
+
+                <div class="upload-icon">↑</div>
+
+                <h3>Upload Medicine Images</h3>
+
+                <p>
+                    Select clear photographs of medicine strips,
+                    bottles or packaging.
+                </p>
+
+                <input
+                    type="file"
+                    id="medicineImage"
+                    accept="image/*"
+                    multiple
+                >
+
+                <p class="upload-note">
+                    Supported formats: JPG, JPEG and PNG
+                </p>
+
+            </div>
+
+            <div id="preview"></div>
+
+            <button id="scanButton" class="analyze-button">
+                Analyze Medicines →
+            </button>
+<!-- ANALYSIS RESULTS -->
+<section id="analysisResults" class="content-card">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">MEDICINE ANALYSIS</p>
+            <h2>Analysis Results</h2>
+            <p>Your medicine analysis information will appear here.</p>
+        </div>
+        <span class="section-icon">✚</span>
+    </div>
+
+    
+<div class="medicine-result">
+
+    <div class="result-header">
+        <div>
+            <p class="eyebrow">RECOGNITION REPORT</p>
+            <h3>Medicine Recognition Details</h3>
+        </div>
+        <div class="result-item ocr-result">
+    <span>Extracted Text (OCR)</span>
+
+    <div class="recognized-details">
+        <p><strong>Medicine Name:</strong> <span id="medicineName">Not identified</span></p>
+
+        <p><strong>Strength:</strong> <span id="medicineStrength">Not detected</span></p>
+
+        <p><strong>Batch Number:</strong> <span id="batchNumber">Not detected</span></p>
+
+        <p><strong>Expiry Date:</strong> <span id="expiryDate">Not detected</span></p>
+    </div>
+
+    <div class="ocr-divider"></div>
+
+    <p><strong>Complete Extracted Text:</strong></p>
+
+    <div id="ocrText">
+        Upload an image to extract its text.
+    </div>
+</div>
+
+        <span class="status-label">DEMO PREVIEW</span>
+    </div>
+
+    <div class="result-grid">
+
+        <div class="result-item">
+            <span>Medicine Name</span>
+            <h3>Awaiting Recognition</h3>
+        </div>
+
+       <div class="result-item">
+    <span>OCR Confidence</span>
+    <h3 id="ocrConfidence">Not calculated</h3>
+</div>
+        <div class="result-item">
+            <span>Active Ingredients</span>
+            <p>Will appear after verified identification.</p>
+        </div>
+
+        <div class="result-item">
+            <span>Approved Uses</span>
+            <p>Will appear from a verified medicine source.</p>
+        </div>
+
+        <div class="result-item">
+            <span>Documented Side Effects</span>
+            <p>Verified safety information will appear here.</p>
+        </div>
+
+        <div class="result-item">
+            <span>Safety Warnings</span>
+            <p>Precautions and relevant warnings will appear here.</p>
+        </div>
+
+    </div>
+
+    <p class="demo-note">
+        Demo layout only. No medicine has been identified or analyzed.
+        Do not use this preview to make medicine-related decisions.
+    </p>
+
+</div>
+
+
+</section>
+            <p class="disclaimer">
+                Image selection is not medical identification.
+                Results must be verified against reliable medicine information.
+            </p>
+
+        </section>
+
+
+        <!-- INFORMATION CARDS -->
+        <section class="feature-grid">
+
+           <div id="medicine-info" class="content-card feature-card">
+    <span class="feature-icon">▤</span>
+    <h3>Medicine Information</h3>
+
+    <p>
+        View text extracted from uploaded medicine packaging.
+    </p>
+
+    <div class="medicine-info-details">
+        <h4>Extracted Medicine Details</h4>
+
+        <p><strong>Name:</strong>
+            <span id="infoMedicineName">Not confirmed</span>
+        </p>
+
+        <p><strong>Strength:</strong>
+            <span id="infoMedicineStrength">Not detected</span>
+        </p>
+
+        <p><strong>Batch Number:</strong>
+            <span id="infoBatchNumber">Not detected</span>
+        </p>
+
+        <p><strong>Expiry Date:</strong>
+            <span id="infoExpiryDate">Not detected</span>
+        </p>
+
+        <p class="demo-note">
+            Extracted details are unverified and must be checked
+            against the original packaging.
+        </p>
+    </div>
+</div>
+
+
+            <div id="side-effects" class="content-card feature-card">
+                <span class="feature-icon">✚</span>
+                <h3>Side Effects Analyzer</h3>
+                <p>
+                    Understand documented common side effects,
+                    precautions and serious warning information.
+                </p>
+            </div>
+
+            <div id="safety" class="content-card feature-card">
+                <span class="feature-icon">♧</span>
+                <h3>Medicine Safety Checker</h3>
+                <p>
+                    Screen for duplicate ingredients and documented
+                    medicine interaction warnings.
+                </p>
+            </div>
+
+            <div class="content-card feature-card">
+    <span class="feature-icon">▥</span>
+    <h3>Medicine Reports</h3>
+    <p>
+        View medicine analysis summaries and
+        combined safety reports.
+    </p>
+</div>
+
+        </section>
+
+
+<!-- SIDE EFFECTS ANALYZER -->
+
+
+<section id="side-effects-analyzer" class="content-card">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">MEDICINE SAFETY INFORMATION</p>
+            <h2>Side Effects Analyzer</h2>
+            <p>Explore documented medicine safety information.</p>
+        </div>
+
+        <span class="section-icon">✚</span>
+    </div>
+
+    <div class="side-effect-box">
+
+        <div class="effect-card">
+            <h3>Common Side Effects</h3>
+            <p id="commonEffects">
+    No verified medicine information available yet.
+</p>
+        </div>
+
+        <div class="effect-card">
+            <h3>Serious Warnings</h3>
+           <p id="seriousWarnings">
+    No verified warning information available yet.
+</p>
+        </div>
+
+        <div class="effect-card">
+            <h3>Precautions</h3>
+            <p id="medicinePrecautions">
+    No verified precaution information available yet.
+</p>
+        </div>
+
+    </div>
+
+    <p class="demo-note">
+        This feature provides educational medicine information only.
+        It does not predict individual reactions or replace professional advice.
+    </p>
+
+</section>
+
+<!-- MEDICINE SAFETY CHECKER -->
+
+<section id="safety-checker" class="content-card"></section>
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">SMART SAFETY SCREENING</p>
+            <h2>Medicine Safety Checker</h2>
+            <p>Review medicine combinations and ingredient information.</p>
+        </div>
+
+        <span class="section-icon">♧</span>
+    </div>
+
+    <div class="safety-grid">
+
+        <div class="safety-card">
+            <span class="safety-icon">⚕</span>
+            <h3>Duplicate Ingredient Check</h3>
+            <p>
+                Screen identified medicines for repeated active ingredients.
+            </p>
+          <span class="feature-status">Not Available – Verification Required</span>
+        </div>
+
+        <div class="safety-card">
+            <span class="safety-icon">⇄</span>
+            <h3>Interaction Screening</h3>
+            <p>
+                Display documented interaction warnings from verified sources.
+            </p>
+           <span class="feature-status">Not Available – Verification Required</span>
+        </div>
+
+        <div class="safety-card">
+            <span class="safety-icon">!</span>
+            <h3>Safety Precautions</h3>
+            <p>
+                Display relevant precautions and important medicine warnings.
+            </p>
+            <span class="feature-status">Not Available – Verification Required</span>
+        </div>
+
+    </div>
+
+    <p class="demo-note">
+        This screening is informational only. It cannot confirm that a
+        medicine combination is safe or replace professional review.
+    </p>
+
+</section>
+
+<!-- MEDICINE REPORTS -->
+
+<section id="reports" class="content-card">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">REPORT MANAGEMENT</p>
+            <h2>Medicine Reports</h2>
+            <p>View and organize medicine analysis reports.</p>
+        </div>
+
+        <span class="section-icon">▥</span>
+    </div>
+
+    <div class="report-container">
+
+        <div class="report-icon">▤</div>
+
+        <h3>No Reports Generated Yet</h3>
+
+        <p>
+            Your medicine analysis reports will appear here
+            after the AI recognition feature is integrated.
+        </p>
+
+        <span class="feature-status">Report Generation Pending</span>
+
+    </div>
+
+</section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 MediScan AI | Smart Medicine Intelligence Platform</p>
+            <small>
+                Educational information only. Consult a qualified
+                healthcare professional for medicine-related decisions.
+            </small>
+        </footer>
+
+    </main>
+
+    <script src="mediscan.js"></script>
+
+</body>
+</html>

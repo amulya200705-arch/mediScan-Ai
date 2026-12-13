@@ -1,0 +1,18 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Private environment variables
+.env
+.env.*
+
+# Logs and temporary files
+*.log
+.pytest_cache/
+
+# Uploaded test images
+uploads/
